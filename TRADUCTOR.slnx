@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TRADUCTOR/TRADUCTOR.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="TRADUCTOR2/TRADUCTOR2.csproj" />
+</Solution>

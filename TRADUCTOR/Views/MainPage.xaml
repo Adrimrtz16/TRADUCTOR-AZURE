@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TRADUCTOR.Views.MainPage"
+             BackgroundColor="#FFFFFF">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Grid Grid.Row="0"
+              Padding="15,10"
+              BackgroundColor="#F6F6F8"
+              ColumnDefinitions="*,Auto">
+
+            <Label Grid.Column="0"
+                   Text="Selecionar idioma al que traducir"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#000000"
+                   VerticalOptions="Center"/>
+
+            <Grid Grid.Column="1" 
+                  HorizontalOptions="End" 
+                  VerticalOptions="Center">
+
+                <Border Stroke="Transparent"
+                        BackgroundColor="#E5E5EA"
+                        WidthRequest="120"
+                        HeightRequest="36">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+
+                        <Label x:Name="LanguageTextLabel"
+                               Text="{Binding SelectedItem, Source={x:Reference LanguagePicker}}"
+                               TextColor="#000000"
+                               VerticalOptions="Center"/>
+
+                        <Label Text="⌵"
+                               TextColor="#000000"
+                               FontSize="14"
+                               VerticalOptions="Center"
+                               Margin="0,-2,0,0"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Picker x:Name="LanguagePicker"
+                        Title="Idioma"
+                        TextColor="Transparent"
+                        TitleColor="Transparent"
+                        BackgroundColor="Transparent"
+                        Margin="0">
+                    <Picker.Items>
+                        <x:String>es</x:String>
+                        <x:String>en</x:String>
+                        <x:String>fr</x:String>
+                    </Picker.Items>
+                    <Picker.SelectedItem>en</Picker.SelectedItem>
+                </Picker>
+            </Grid>
+
+        </Grid>
+
+
+        <ScrollView x:Name="ChatScrollView" Grid.Row="1">
+            <VerticalStackLayout
+                x:Name="MessagesContainer"
+                Padding="15"
+                Spacing="12">
+            </VerticalStackLayout>
+        </ScrollView>
+
+
+        <Grid Grid.Row="2"
+              BackgroundColor="#F6F6F8"
+              Padding="10,12"
+              ColumnDefinitions="*, Auto, Auto, Auto">
+
+            <Entry
+                x:Name="MessageEntry"
+                Grid.Column="0"
+                Placeholder="Mensaje"
+                PlaceholderColor="#8E8E93"
+                BackgroundColor="#FFFFFF"
+                HeightRequest="38"
+                VerticalOptions="Center"
+                TextColor="#000000"
+                Margin="0,0,10,0"/>
+
+            <Button
+                Grid.Column="1"
+                Text="Ajustes"
+                Clicked="OpenSettings"
+                BackgroundColor="Transparent"
+                TextColor="#007AFF"
+                FontAttributes="Bold"
+                HeightRequest="38"
+                Padding="10,0"
+                Margin="0,0,5,0"
+                VerticalOptions="Center"/>
+
+            <Button
+                Grid.Column="2"
+                Text="🎤"
+                Clicked="OnMicrofonoClicked"
+                BackgroundColor="#E5E5EA"
+                TextColor="#000000"
+                CornerRadius="19"
+                WidthRequest="38"
+                HeightRequest="38"
+                Margin="0,0,5,0"
+                Padding="0"
+                VerticalOptions="Center"/>
+
+            <Button
+                Grid.Column="3"
+                Text="➤"
+                Clicked="OnSendClicked"
+                BackgroundColor="#007AFF"
+                TextColor="#FFFFFF"
+                CornerRadius="19"
+                WidthRequest="38"
+                HeightRequest="38"
+                Padding="0"
+                VerticalOptions="Center"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
